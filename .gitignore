@@ -1,0 +1,4 @@
+logs/
+memory/
+.DS_Store
+.env

@@ -1,0 +1,29 @@
+// Merge into ~/.openclaw/openclaw.json (or run scripts/openclaw-apply-workspace-config.sh).
+// Replace YOUR_WORKSPACE_ABS_PATH with the absolute path to this repo on your machine.
+// Docs: https://docs.openclaw.ai/configuration
+
+{
+  agents: {
+    defaults: {
+      workspace: "YOUR_WORKSPACE_ABS_PATH",
+    },
+  },
+  env: {
+    vars: {
+      OPENCLAW_WORKSPACE: "YOUR_WORKSPACE_ABS_PATH",
+    },
+    shellEnv: {
+      enabled: true,
+      timeoutMs: 15000,
+    },
+  },
+  channels: {
+    discord: {
+      token: {
+        source: "env",
+        provider: "default",
+        id: "DISCORD_BOT_TOKEN",
+      },
+    },
+  },
+}
