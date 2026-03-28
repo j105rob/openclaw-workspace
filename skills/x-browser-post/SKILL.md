@@ -63,6 +63,8 @@ Run from the host where OpenClaw is installed:
 | Type | `openclaw browser type <ref> "<text>"` — add `--submit` only if Enter submits |
 | Click | `openclaw browser click <ref>` |
 | Screenshot proof | `openclaw browser screenshot` (optional) |
+| List tabs / ids | `openclaw browser tabs` |
+| Close tab | `openclaw browser close <target-id>` |
 
 Useful flags: `--json` on parent commands when parsing output in scripts;
 `--target-id` when multiple tabs are open; `--timeout` for long loads.
@@ -74,7 +76,7 @@ Docs: `https://docs.openclaw.ai/cli/browser`
 ## Workflow — text post
 
 1. **Start / verify** — `openclaw browser status`; `openclaw browser start` if needed.
-2. **Open composer** — navigate to `https://x.com/compose/post` (or home and open compose if that matches the user's habit).
+2. **Open composer** — navigate to `https://x.com/compose/post` (or home and open compose if that matches the user's habit). If you use **`openclaw browser open "<url>"`**, note the compose tab's **target id** from the output or from `openclaw browser tabs` (you will close this tab at the end).
 3. **Wait** — `openclaw browser wait --load networkidle` (or `--text` for a stable string you expect on the page).
 4. **Snapshot** — `openclaw browser snapshot` (use `--efficient` if the page is huge).
 5. **Find the draft field** — in the snapshot, locate the multiline text field for the post (accessibility name often mentions "Post" or "What is happening"). Note its **ref** number.
@@ -83,6 +85,7 @@ Docs: `https://docs.openclaw.ai/cli/browser`
 7. **Snapshot again** — refs for buttons may shift after typing.
 8. **Post** — find the **Post** (or **Reply**) button ref; `openclaw browser click <ref>`.
 9. **Verify** — optional: `openclaw browser wait --text "Your post was sent"` or screenshot; report success or show the error text from the page/snapshot.
+10. **Close** — If the composer was opened in a **new** tab via `openclaw browser open`, run `openclaw browser close <target-id>` on that tab so the extra tab does not linger. If you only used `navigate` on the tab that was already active, **skip** closing so you do not close unrelated work.
 
 If any step fails (timeout, missing ref, unexpected page), snapshot again and
 adjust — **do not guess refs** from an earlier snapshot.
@@ -108,6 +111,7 @@ adjust — **do not guess refs** from an earlier snapshot.
 | `snapshot` empty or huge | Try `openclaw browser snapshot --efficient` or scope with `--selector` / `--interactive` (see `openclaw browser snapshot --help`). |
 | Ref click no-ops | Element may be off-screen — `openclaw browser scrollintoview <ref>` then click. |
 | Wrong tab | `openclaw browser tabs` / `openclaw browser focus <target-id>`. |
+| Extra compose tab left open | After success, `openclaw browser close <target-id>` for the tab you opened with `open` (see workflow step 10). |
 | Rate limits / captcha | Stop automation; tell the user to complete challenges in the browser. |
 
 ---
